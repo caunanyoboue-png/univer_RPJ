@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}Administration - L'univers RPJ{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-tachometer-alt"></i> Tableau de bord</h1>
+    <div>
+        <a href="{{ url_for('admin_produits') }}" class="btn btn-primary">
+            <i class="fas fa-box"></i> Produits
+        </a>
+        <a href="{{ url_for('admin_commandes') }}" class="btn btn-info">
+            <i class="fas fa-shopping-cart"></i> Commandes
+        </a>
+    </div>
+</div>
+
+<!-- Statistiques principales -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Produits</h6>
+                        <h2 class="mb-0">{{ total_produits }}</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-box fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Commandes</h6>
+                        <h2 class="mb-0">{{ total_commandes }}</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-shopping-cart fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Clients</h6>
+                        <h2 class="mb-0">{{ total_clients }}</h2>
+                    </div>
+                    <div>
+                        <i class="fas fa-users fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="text-uppercase mb-1">Chiffre d'affaires</h6>
+                        <h2 class="mb-0">
+                            {% set ca = commandes_recentes|sum(attribute='total') %}
+                            {{ "%.0f"|format(ca) }}
+                        </h2>
+                        <small>FCFA</small>
+                    </div>
+                    <div>
+                        <i class="fas fa-chart-line fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Commandes récentes -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock"></i> Commandes récentes
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if commandes_recentes %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Statut</th>
+                                <th>Paiement</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in commandes_recentes %}
+                            <tr>
+                                <td><strong>#{{ order.id }}</strong></td>
+                                <td>
+                                    <i class="fas fa-user"></i>
+                                    {{ order.user.nom }}
+                                </td>
+                                <td>
+                                    <small>{{ order.date_commande.strftime('%d/%m/%Y %H:%M') }}</small>
+                                </td>
+                                <td>
+                                    <strong class="text-primary">{{ "%.2f"|format(order.total) }} FCFA</strong>
+                                </td>
+                                <td>
+                                    {% if order.statut == 'en_attente' %}
+                                    <span class="badge bg-warning">En attente</span>
+                                    {% elif order.statut == 'en_cours' %}
+                                    <span class="badge bg-info">En cours</span>
+                                    {% elif order.statut == 'expedie' %}
+                                    <span class="badge bg-primary">Expédié</span>
+                                    {% elif order.statut == 'livre' %}
+                                    <span class="badge bg-success">Livré</span>
+                                    {% elif order.statut == 'annule' %}
+                                    <span class="badge bg-danger">Annulé</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if order.payment %}
+                                        {% if order.payment.statut == 'valide' %}
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check"></i> Payé
+                                        </span>
+                                        {% else %}
+                                        <span class="badge bg-warning">
+                                            <i class="fas fa-clock"></i> En attente
+                                        </span>
+                                        {% endif %}
+                                    {% else %}
+                                    <span class="badge bg-secondary">N/A</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <button class="btn btn-outline-primary" title="Voir détails">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-outline-success" title="Modifier">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Aucune commande pour le moment</p>
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-footer bg-white text-end">
+                <a href="{{ url_for('admin_commandes') }}" class="btn btn-sm btn-primary">
+                    Voir toutes les commandes <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Graphiques et statistiques supplémentaires -->
+<div class="row mt-4">
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-pie"></i> Répartition des ventes
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="salesChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-exclamation-triangle"></i> Alertes stock
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>3 produits</strong> ont un stock inférieur à 10 unités
+                </div>
+                <a href="{{ url_for('admin_produits') }}" class="btn btn-sm btn-warning">
+                    Gérer les stocks
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Exemple de graphique avec Chart.js (à ajouter dans les dépendances)
+// Ce code nécessite Chart.js
+</script>
+{% endblock %}

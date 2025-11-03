@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Passer commande - L'univers RPJ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-shopping-bag"></i> Finaliser ma commande</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('commander') }}">
+                    <h5 class="mb-3">Informations de livraison</h5>
+                    
+                    <div class="mb-3">
+                        <label for="nom_complet" class="form-label">Nom complet</label>
+                        <input type="text" class="form-control" id="nom_complet" 
+                               value="{{ current_user.nom }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" 
+                               value="{{ current_user.email }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telephone" class="form-label">Téléphone *</label>
+                        <input type="tel" class="form-control" id="telephone" name="telephone" 
+                               placeholder="+225 XX XX XX XX XX" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="adresse" class="form-label">Adresse de livraison *</label>
+                        <textarea class="form-control" id="adresse" name="adresse" rows="3" 
+                                  placeholder="Rue, quartier, commune" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="ville" class="form-label">Ville *</label>
+                            <input type="text" class="form-control" id="ville" name="ville" 
+                                   placeholder="Abidjan" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="code_postal" class="form-label">Code postal</label>
+                            <input type="text" class="form-control" id="code_postal" name="code_postal">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="mb-3">Mode de paiement</h5>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="mode_paiement" 
+                               id="paiement_mobile" value="mobile_money" checked>
+                        <label class="form-check-label" for="paiement_mobile">
+                            <i class="fas fa-mobile-alt text-success"></i> Mobile Money
+                            <small class="text-muted d-block">Orange Money, MTN Money, Moov Money</small>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="mode_paiement" 
+                               id="paiement_carte" value="carte">
+                        <label class="form-check-label" for="paiement_carte">
+                            <i class="fas fa-credit-card text-primary"></i> Carte bancaire
+                            <small class="text-muted d-block">Visa, Mastercard</small>
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="mode_paiement" 
+                               id="paiement_paypal" value="paypal">
+                        <label class="form-check-label" for="paiement_paypal">
+                            <i class="fab fa-paypal text-info"></i> PayPal
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="mode_paiement" 
+                               id="paiement_livraison" value="livraison">
+                        <label class="form-check-label" for="paiement_livraison">
+                            <i class="fas fa-truck text-warning"></i> Paiement à la livraison
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="conditions" required>
+                        <label class="form-check-label" for="conditions">
+                            J'accepte les <a href="#" target="_blank">conditions générales de vente</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100">
+                        <i class="fas fa-check-circle"></i> Confirmer la commande
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card sticky-top" style="top: 20px;">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Récapitulatif</h5>
+            </div>
+            <div class="card-body">
+                {% set panier = session.get('panier', {}) %}
+                {% set total = 0 %}
+                
+                {% for product_id, quantite in panier.items() %}
+                    {% set produit = None %}
+                    <!-- Logique pour récupérer le produit -->
+                {% endfor %}
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Articles</span>
+                    <strong>{{ panier|length }}</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Sous-total</span>
+                    <strong>XXXXX FCFA</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Livraison</span>
+                    <strong class="text-success">Gratuite</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>TVA (18%)</span>
+                    <strong>XXXXX FCFA</strong>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-3">
+                    <h5>Total</h5>
+                    <h5 class="text-primary">XXXXX FCFA</h5>
+                </div>
+
+                <div class="alert alert-info small mb-0">
+                    <i class="fas fa-info-circle"></i>
+                    Votre commande sera traitée sous 24h
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

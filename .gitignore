@@ -1,0 +1,111 @@
+# Fichiers à ignorer par Git pour L'univers RPJ
+
+# Environnement virtuel Python
+venv/
+env/
+ENV/
+.venv/
+
+# Variables d'environnement
+.env
+.env.local
+.env.*.local
+
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Tests et couverture
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# Flask
+instance/
+.webassets-cache
+
+# Base de données
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Uploads
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Sauvegardes
+backups/
+*.sql
+*.sql.gz
+*.dump
+
+# IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Certificats SSL
+*.pem
+*.key
+*.crt
+ssl/
+
+# Docker
+.dockerignore
+
+# Systèmes d'exploitation
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp
+
+# Documentation compilée
+docs/_build/
+
+# Fichiers de configuration sensibles
+config_local.py
+settings_local.py
+
+# npm et Node.js (si utilisé)
+node_modules/
+npm-debug.log
+yarn-error.log

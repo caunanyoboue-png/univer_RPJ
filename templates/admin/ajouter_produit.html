@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Ajouter un produit - Admin{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('admin_produits') }}">Produits</a></li>
+        <li class="breadcrumb-item active">Ajouter</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-plus-circle"></i> Ajouter un nouveau produit</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_ajouter_produit') }}" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label for="nom" class="form-label">Nom du produit *</label>
+                            <input type="text" class="form-control" id="nom" name="nom" 
+                                   placeholder="Ex: T-shirt Polo Classique" required>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="categorie_id" class="form-label">Catégorie *</label>
+                            <select class="form-select" id="categorie_id" name="categorie_id" required>
+                                <option value="">Choisir...</option>
+                                {% for categorie in categories %}
+                                <option value="{{ categorie.id }}">{{ categorie.nom }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description *</label>
+                        <textarea class="form-control" id="description" name="description" 
+                                  rows="4" placeholder="Description détaillée du produit" required></textarea>
+                        <small class="text-muted">Décrivez les caractéristiques et avantages du produit</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="prix" class="form-label">Prix (FCFA) *</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="prix" name="prix" 
+                                       min="0" step="100" placeholder="15000" required>
+                                <span class="input-group-text">FCFA</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="stock" class="form-label">Stock initial *</label>
+                            <input type="number" class="form-control" id="stock" name="stock" 
+                                   min="0" placeholder="50" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">URL de l'image</label>
+                        <input type="url" class="form-control" id="image" name="image" 
+                               placeholder="https://example.com/image.jpg">
+                        <small class="text-muted">Ou uploadez une image ci-dessous</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image_file" class="form-label">Upload image</label>
+                        <input type="file" class="form-control" id="image_file" name="image_file" 
+                               accept="image/*" onchange="previewImage(this)">
+                        <div id="imagePreview" class="mt-3" style="display: none;">
+                            <img id="preview" src="" alt="Preview" style="max-width: 300px; max-height: 300px;" class="rounded">
+                        </div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="featured">
+                        <label class="form-check-label" for="featured">
+                            Mettre en avant sur la page d'accueil
+                        </label>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('admin_produits') }}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Annuler
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save"></i> Enregistrer le produit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Aide -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6><i class="fas fa-lightbulb text-warning"></i> Conseils</h6>
+                <ul class="small mb-0">
+                    <li>Utilisez des images de haute qualité (minimum 800x800px)</li>
+                    <li>Rédigez une description détaillée et attractive</li>
+                    <li>Vérifiez le prix et le stock avant d'enregistrer</li>
+                    <li>Choisissez la bonne catégorie pour faciliter la recherche</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function previewImage(input) {
+    const preview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('preview');
+    
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            previewImg.src = e.target.result;
+            preview.style.display = 'block';
+        }
+        
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Validation du formulaire
+document.querySelector('form').addEventListener('submit', function(e) {
+    const prix = document.getElementById('prix').value;
+    const stock = document.getElementById('stock').value;
+    
+    if (prix <= 0) {
+        e.preventDefault();
+        alert('Le prix doit être supérieur à 0');
+        return false;
+    }
+    
+    if (stock < 0) {
+        e.preventDefault();
+        alert('Le stock ne peut pas être négatif');
+        return false;
+    }
+});
+</script>
+{% endblock %}

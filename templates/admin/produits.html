@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Gestion des produits - Admin{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-box"></i> Gestion des produits</h1>
+    <a href="{{ url_for('admin_ajouter_produit') }}" class="btn btn-success">
+        <i class="fas fa-plus"></i> Ajouter un produit
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="row">
+            <div class="col-md-6">
+                <input type="text" id="searchProduct" class="form-control" placeholder="Rechercher un produit...">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="filterCategory">
+                    <option value="">Toutes les catégories</option>
+                    <!-- Catégories dynamiques -->
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select" id="filterStock">
+                    <option value="">Tous les stocks</option>
+                    <option value="in">En stock</option>
+                    <option value="low">Stock faible (&lt;10)</option>
+                    <option value="out">Rupture</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Image</th>
+                        <th>Nom</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for produit in produits %}
+                    <tr>
+                        <td><strong>#{{ produit.id }}</strong></td>
+                        <td>
+                            {% if produit.image %}
+                            <img src="{{ produit.image }}" alt="{{ produit.nom }}" 
+                                 style="width: 50px; height: 50px; object-fit: cover;" class="rounded">
+                            {% else %}
+                            <div class="bg-secondary rounded d-flex align-items-center justify-content-center" 
+                                 style="width: 50px; height: 50px;">
+                                <i class="fas fa-image text-white"></i>
+                            </div>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <strong>{{ produit.nom }}</strong>
+                            <br>
+                            <small class="text-muted">{{ produit.description[:50] }}...</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ produit.category.nom }}</span>
+                        </td>
+                        <td>
+                            <strong class="text-primary">{{ "%.0f"|format(produit.prix) }} FCFA</strong>
+                        </td>
+                        <td>
+                            {% if produit.stock > 10 %}
+                            <span class="badge bg-success">{{ produit.stock }}</span>
+                            {% elif produit.stock > 0 %}
+                            <span class="badge bg-warning">{{ produit.stock }}</span>
+                            {% else %}
+                            <span class="badge bg-danger">0</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if produit.stock > 0 %}
+                            <span class="badge bg-success">Actif</span>
+                            {% else %}
+                            <span class="badge bg-danger">Inactif</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ url_for('produit_detail', id=produit.id) }}" 
+                                   class="btn btn-outline-info" title="Voir" target="_blank">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="{{ url_for('admin_modifier_produit', id=produit.id) }}" 
+                                   class="btn btn-outline-primary" title="Modifier">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button onclick="deleteProduit({{ produit.id }})" 
+                                        class="btn btn-outline-danger" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function deleteProduit(id) {
+    if (confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) {
+        fetch(`/admin/produit/supprimer/${id}`, {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Erreur lors de la suppression');
+            }
+        });
+    }
+}
+
+// Recherche en temps réel
+document.getElementById('searchProduct').addEventListener('keyup', function() {
+    const filter = this.value.toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(filter) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

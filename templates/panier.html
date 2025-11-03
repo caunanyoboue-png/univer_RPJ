@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Mon Panier - L'univers RPJ{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">
+    <i class="fas fa-shopping-cart"></i> Mon Panier
+</h1>
+
+{% if items %}
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix unitaire</th>
+                            <th>Quantité</th>
+                            <th>Sous-total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    {% if item.produit.image %}
+                                    <img src="{{ item.produit.image }}" alt="{{ item.produit.nom }}" 
+                                         style="width: 60px; height: 60px; object-fit: cover;" class="rounded me-3">
+                                    {% endif %}
+                                    <div>
+                                        <strong>{{ item.produit.nom }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ item.produit.category.nom }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="align-middle">{{ "%.2f"|format(item.produit.prix) }} FCFA</td>
+                            <td class="align-middle">
+                                <span class="badge bg-secondary">{{ item.quantite }}</span>
+                            </td>
+                            <td class="align-middle">
+                                <strong>{{ "%.2f"|format(item.sous_total) }} FCFA</strong>
+                            </td>
+                            <td class="align-middle">
+                                <a href="{{ url_for('supprimer_panier', product_id=item.produit.id) }}" 
+                                   class="btn btn-sm btn-danger"
+                                   onclick="return confirm('Supprimer cet article ?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Récapitulatif</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Sous-total</span>
+                    <strong>{{ "%.2f"|format(total) }} FCFA</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Livraison</span>
+                    <strong>Gratuite</strong>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <h5>Total</h5>
+                    <h5 class="text-primary">{{ "%.2f"|format(total) }} FCFA</h5>
+                </div>
+                
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('commander') }}" class="btn btn-success btn-lg w-100 mb-2">
+                    <i class="fas fa-check-circle"></i> Passer commande
+                </a>
+                {% else %}
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle"></i> 
+                    <a href="{{ url_for('login') }}">Connectez-vous</a> pour commander
+                </div>
+                {% endif %}
+                
+                <a href="{{ url_for('catalogue') }}" class="btn btn-outline-primary w-100">
+                    <i class="fas fa-arrow-left"></i> Continuer mes achats
+                </a>
+            </div>
+        </div>
+
+        <!-- Modes de paiement -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6 class="mb-3">Paiements acceptés</h6>
+                <div class="d-flex justify-content-around">
+                    <i class="fab fa-cc-paypal fa-2x text-primary"></i>
+                    <i class="fas fa-credit-card fa-2x text-success"></i>
+                    <i class="fas fa-mobile-alt fa-2x text-info"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+    <h3>Votre panier est vide</h3>
+    <p class="text-muted mb-4">Découvrez nos produits et ajoutez-les à votre panier</p>
+    <a href="{{ url_for('catalogue') }}" class="btn btn-primary btn-lg">
+        <i class="fas fa-shopping-bag"></i> Parcourir le catalogue
+    </a>
+</div>
+{% endif %}
+{% endblock %}
