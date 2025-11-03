@@ -100,3 +100,16 @@ if __name__ == '__main__':
         port=port,
         debug=debug
     )
+@app.route('/admin/produit/modifier/<int:id>', methods=['GET', 'POST'])
+def admin_modifier_produit(id):
+    produit = Produit.query.get_or_404(id)
+
+    if request.method == 'POST':
+        produit.nom = request.form['nom']
+        produit.prix = request.form['prix']
+        produit.description = request.form['description']
+        db.session.commit()
+        flash('Produit modifié avec succès !', 'success')
+        return redirect(url_for('admin_produits'))
+
+    return render_template('admin/modifier_produit.html', produit=produit)

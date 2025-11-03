@@ -310,6 +310,39 @@ def admin_ajouter_produit():
     categories = Category.query.all()
     return render_template('admin/ajouter_produit.html', categories=categories)
 
+# ✅ ROUTE MODIFIER PRODUIT - BIEN PLACÉE AVANT if __name__
+@app.route('/admin/produit/modifier/<int:id>', methods=['GET', 'POST'])
+@login_required
+@admin_required
+def admin_modifier_produit(id):
+    produit = Product.query.get_or_404(id)
+    
+    if request.method == 'POST':
+        produit.nom = request.form.get('nom')
+        produit.description = request.form.get('description')
+        produit.prix = float(request.form.get('prix'))
+        produit.stock = int(request.form.get('stock'))
+        produit.categorie_id = int(request.form.get('categorie_id'))
+        if request.form.get('image'):
+            produit.image = request.form.get('image')
+        
+        db.session.commit()
+        flash('Produit modifié avec succès !', 'success')
+        return redirect(url_for('admin_produits'))
+    
+    categories = Category.query.all()
+    return render_template('admin/modifier_produit.html', produit=produit, categories=categories)
+
+# ✅ ROUTE SUPPRIMER PRODUIT - BIEN PLACÉE AVANT if __name__
+@app.route('/admin/produit/supprimer/<int:id>', methods=['POST'])
+@login_required
+@admin_required
+def admin_supprimer_produit(id):
+    produit = Product.query.get_or_404(id)
+    db.session.delete(produit)
+    db.session.commit()
+    return jsonify({'success': True})
+
 @app.route('/admin/commandes')
 @login_required
 @admin_required
@@ -317,6 +350,7 @@ def admin_commandes():
     orders = Order.query.order_by(Order.date_commande.desc()).all()
     return render_template('admin/commandes.html', orders=orders)
 
+# ✅ CE BLOC DOIT ÊTRE À LA TOUTE FIN
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()

@@ -1,217 +1,346 @@
-/* Styles généraux */
+/* =========================================== */
+/* Thème : Nuit boréale élégante et lisible    */
+/* =========================================== */
+
+/* Couleurs principales et accents */
 :root {
-    --primary-color: #667eea;
-    --secondary-color: #764ba2;
-    --success-color: #28a745;
-    --danger-color: #dc3545;
-    --warning-color: #ffc107;
-    --info-color: #17a2b8;
-    --light-color: #f8f9fa;
-    --dark-color: #343a40;
+    --primary-color: #80b3ff;        /* Bleu clair plus lumineux */
+    --secondary-color: #c19bff;      /* Violet pastel lumineux */
+    --success-color: #3ddc97;
+    --danger-color: #ef476f;
+    --warning-color: #ffd166;
+    --info-color: #06d6a0;
+    --light-color: #f9fafb;
+    --dark-color: #0b0f19;
+
+    /* Couleurs de l'effet aurore */
+    --aurora-green: #4ade80;
+    --aurora-purple: #a78bfa;
+    --aurora-blue: #60a5fa;
+}
+
+/* ------------------------------------- */
+/* Effet d'aurore boréale revisité */
+/* ------------------------------------- */
+
+@keyframes aurora-shift {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(80px, -80px) scale(1.1);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(-60px, 60px) scale(1);
+        opacity: 0.3;
+    }
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f5f5f5;
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(circle at 30% 70%, #0b0f19 0%, #05070d 100%);
+    color: #ffffff;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+    line-height: 1.7;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -50vh; left: -50vw;
+    width: 200vw; height: 200vh;
+    background: radial-gradient(circle at 20% 40%, var(--aurora-green) 0%, transparent 30%),
+                radial-gradient(circle at 80% 60%, var(--aurora-purple) 0%, transparent 25%),
+                radial-gradient(circle at 50% 10%, var(--aurora-blue) 0%, transparent 30%);
+    opacity: 0.35;
+    z-index: -1;
+    filter: blur(180px) brightness(1.1);
+    animation: aurora-shift 35s ease-in-out infinite alternate;
+}
+
+/* ------------------------------------- */
+/* Éléments généraux */
+/* ------------------------------------- */
+
+a {
+    color: #90c3ff;
+    transition: all 0.3s ease;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 10px rgba(144, 195, 255, 0.4);
+}
+a:hover {
+    color: #d0b3ff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 15px rgba(208, 179, 255, 0.6);
+}
+
+svg, i, .icon {
+    color: #ffffff;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(255,255,255,0.3));
+    transition: all 0.3s ease;
+}
+svg:hover, i:hover, .icon:hover {
+    color: #90c3ff;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)) drop-shadow(0 0 12px rgba(144, 195, 255, 0.6));
 }
 
 main {
     flex: 1;
 }
 
-/* Effet de survol sur les cartes */
-.hover-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.hover-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
-}
-
+/* ------------------------------------- */
 /* Navigation */
+/* ------------------------------------- */
+
 .navbar {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    background: rgba(8, 10, 18, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
-.navbar-brand {
-    font-weight: bold;
-    font-size: 1.5rem;
-}
-
-/* Badges */
-.badge {
-    font-weight: 500;
-    padding: 0.5em 0.8em;
-}
-
-/* Boutons */
-.btn {
+.navbar-brand, .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
     transition: all 0.3s ease;
-    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
-.btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+.nav-link:hover {
+    color: #90c3ff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 12px rgba(144, 195, 255, 0.6);
 }
 
-/* Cards */
-.card {
+/* ------------------------------------- */
+/* Boutons */
+/* ------------------------------------- */
+
+.btn-primary {
+    background: linear-gradient(135deg, #5a9cff, #a080ff);
     border: none;
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 10px rgba(128, 179, 255, 0.4), 0 2px 8px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(193, 155, 255, 0.7), 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef476f, #d62839);
+    border: none;
+    transition: all 0.4s ease;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(239, 71, 111, 0.7), 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+/* ------------------------------------- */
+/* Cartes & Contenu */
+/* ------------------------------------- */
+
+.card {
+    background: rgba(15, 18, 30, 0.85);
+    backdrop-filter: blur(25px);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    color: #ffffff;
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+}
+
+.card-title {
+    color: #90c3ff;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 15px rgba(144, 195, 255, 0.5);
+}
+
+.card-text {
+    color: #f0f0f0;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    line-height: 1.7;
+}
+
+/* ------------------------------------- */
+/* Section Héro */
+/* ------------------------------------- */
+
+.hero-section {
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(90deg, #90c3ff, #d0b3ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 25px rgba(144, 195, 255, 0.4));
+}
+
+.hero-section h1::after {
+    content: '';
+    display: block;
+    margin: 15px auto 0;
+    width: 80px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #90c3ff, #d0b3ff);
+    box-shadow: 0 0 20px rgba(144, 195, 255, 0.8);
+}
+
+.hero-section p {
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #ffffff;
+    max-width: 720px;
+    margin: 20px auto 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+/* ------------------------------------- */
+/* Tableaux, Formulaires, Alertes */
+/* ------------------------------------- */
+
+.table {
+    background: rgba(15, 18, 30, 0.85);
+    color: #ffffff;
     border-radius: 10px;
     overflow: hidden;
-}
-
-.card-img-top {
-    transition: transform 0.3s ease;
-}
-
-.card:hover .card-img-top {
-    transform: scale(1.05);
-}
-
-/* Images de produits */
-.product-image {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 8px;
-}
-
-/* Hero Section */
-.hero-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-}
-
-/* Footer */
-footer {
-    margin-top: auto;
-}
-
-footer a {
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-footer a:hover {
-    color: var(--primary-color) !important;
-}
-
-/* Pagination */
-.pagination {
-    margin-top: 2rem;
-}
-
-/* Formulaires */
-.form-control:focus,
-.form-select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
-}
-
-/* Breadcrumb */
-.breadcrumb {
-    background-color: transparent;
-    padding: 0;
-    margin-bottom: 1.5rem;
-}
-
-/* Étoiles d'avis */
-.fa-star.text-warning {
-    color: #ffc107;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .hero-section h1 {
-        font-size: 2rem;
-    }
-    
-    .navbar-brand {
-        font-size: 1.2rem;
-    }
-}
-
-/* Animation de chargement */
-.spinner-border {
-    width: 3rem;
-    height: 3rem;
-}
-
-/* Tables */
-.table {
-    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
 .table thead {
-    background-color: var(--light-color);
+    background: rgba(30, 35, 50, 0.95);
+    color: #ffffff;
 }
 
-/* Alerts */
-.alert {
-    border-radius: 8px;
-    border: none;
+th, td {
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    font-weight: 500;
 }
 
-/* Input group */
-.input-group-text {
-    background-color: var(--light-color);
-    border: 1px solid #ced4da;
-}
-
-/* Cartes de statistiques pour admin */
-.stat-card {
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
+.form-control, .input-group-text {
+    background: rgba(20, 24, 38, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
     border-radius: 10px;
-    padding: 1.5rem;
-    margin-bottom: 1rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    font-weight: 500;
+}
+
+.form-control::placeholder {
+    color: rgba(255,255,255,0.65);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.form-control:focus {
+    background: rgba(25, 30, 45, 0.95);
+    border-color: #90c3ff;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(144, 195, 255, 0.3);
+}
+
+.alert {
+    border-radius: 10px;
+    backdrop-filter: blur(12px);
+    background: rgba(15, 18, 30, 0.9);
+    color: #ffffff;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ------------------------------------- */
+/* Statistiques administrateur */
+/* ------------------------------------- */
+
+.stat-card {
+    background: linear-gradient(135deg, #5a9cff, #a080ff);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    transition: all 0.4s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
 }
 
 .stat-card h3 {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin: 0;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255,255,255,0.3);
 }
 
-.stat-card p {
-    margin: 0;
-    opacity: 0.9;
+/* ------------------------------------- */
+/* Texte muet / secondaire */
+/* ------------------------------------- */
+
+.text-muted {
+    color: #e8ecff !important;
+    font-size: 1.05rem;
+    letter-spacing: 0.3px;
+    line-height: 1.7;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 8px rgba(0, 0, 0, 0.5);
+    font-weight: 500;
 }
 
-/* Smooth scroll */
-html {
-    scroll-behavior: smooth;
+/* ------------------------------------- */
+/* Classes utilitaires supplémentaires */
+/* ------------------------------------- */
+
+p, span, div, label {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
-/* Effets sur les icônes */
-i {
-    transition: transform 0.3s ease;
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: 700;
 }
 
-.btn:hover i,
-.card:hover i {
-    transform: scale(1.1);
-}
+/* ------------------------------------- */
+/* Responsive */
+/* ------------------------------------- */
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-}
-
-::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--primary-color);
-    border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--secondary-color);
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+    body {
+        line-height: 1.6;
+    }
 }
